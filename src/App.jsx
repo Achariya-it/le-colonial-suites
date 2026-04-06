@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
-import { SettingsProvider } from './context/SettingsContext';
+import { SettingsProvider, useSettings } from './context/SettingsContext';
 import { ToastProvider } from './components/common';
 import { Layout } from './components/layout';
 import Dashboard from './pages/Dashboard';
@@ -15,7 +15,13 @@ import Extras from './pages/Extras';
 import Invoices from './pages/Invoices';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
+import Login from './pages/Login';
 import './styles/global.css';
+
+function PrivateRoute({ children }) {
+  const { currentUser } = useSettings();
+  return currentUser ? children : <Navigate to="/login" replace />;
+}
 
 export default function App() {
   return (
@@ -24,7 +30,8 @@ export default function App() {
         <AppProvider>
           <ToastProvider>
             <Routes>
-              <Route path="/" element={<Layout />}>
+              <Route path="/login" element={<Login />} />
+              <Route path="/" element={<PrivateRoute><Layout /></PrivateRoute>}>
                 <Route index element={<Dashboard />} />
                 <Route path="reservations" element={<Reservations />} />
                 <Route path="checkin" element={<CheckIn />} />
