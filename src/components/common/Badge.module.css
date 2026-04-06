@@ -1,0 +1,102 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.small {
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+.medium {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.large {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.dot {
+  padding: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot.medium {
+  width: 10px;
+  height: 10px;
+}
+
+.dot.small {
+  width: 8px;
+  height: 8px;
+}
+
+.dot.large {
+  width: 12px;
+  height: 12px;
+}
+
+/* Variants */
+.default {
+  background: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.success {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.warning {
+  background: var(--color-warning-light);
+  color: #996b00;
+}
+
+.error {
+  background: var(--color-error-light);
+  color: var(--color-error);
+}
+
+.info {
+  background: var(--color-info-light);
+  color: var(--color-info);
+}
+
+.reserved {
+  background: var(--color-reserved-bg);
+  color: var(--color-reserved);
+}
+
+/* Dot variants */
+.dot.default {
+  background: var(--color-text-muted);
+}
+
+.dot.success {
+  background: var(--color-success);
+}
+
+.dot.warning {
+  background: var(--color-warning);
+}
+
+.dot.error {
+  background: var(--color-error);
+}
+
+.dot.info {
+  background: var(--color-info);
+}
+
+.dot.reserved {
+  background: var(--color-reserved);
+}

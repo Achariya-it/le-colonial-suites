@@ -1,0 +1,956 @@
+.page {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-xl);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 4px 0 0;
+}
+
+.filters {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.searchWrapper {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 10px 14px 10px 42px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.reservationCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.guestName {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.roomInfo {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.datesCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nights {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.planBadge {
+  font-size: 12px;
+  padding: 2px 8px;
+  background: var(--color-background);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+}
+
+.sourceBadge {
+  font-size: 12px;
+  padding: 2px 8px;
+  background: #e8f4f8;
+  border-radius: var(--radius-sm);
+  color: #1c4154;
+  font-weight: 500;
+}
+
+.amountCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+}
+
+.total {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.paid {
+  font-size: 12px;
+  color: var(--color-success);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* Reservation Form */
+.reservationForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.formTabs {
+  display: flex;
+  gap: 8px;
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.formTab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.formTab:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.formTab.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.formSection {
+  padding: var(--spacing-md);
+  background: var(--color-background);
+  border-radius: var(--radius-md);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 var(--spacing-md);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.fullWidth {
+  grid-column: span 2;
+}
+
+.tariffDisplay {
+  display: flex;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: white;
+  border-radius: var(--radius-md);
+}
+
+.tariffInfo {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  font-size: 13px;
+}
+
+.tariffInfo span:first-child {
+  color: var(--color-text-secondary);
+}
+
+.tariffInfo span:last-child {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.totalPreview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background: var(--color-primary-light);
+  border-radius: var(--radius-md);
+}
+
+.totalPreview span:first-child {
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.totalAmount {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Detail View */
+.detailContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.detailHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.guestHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--color-primary);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 50%;
+}
+
+.guestHeader h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.guestHeader p {
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.detailTabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--color-background);
+  border-radius: var(--radius-md);
+}
+
+.detailTab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.detailTab:hover {
+  background: white;
+  color: var(--color-text-primary);
+}
+
+.detailTab.active {
+  background: white;
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.detailContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.detailSection {
+  padding: var(--spacing-md);
+  background: var(--color-background);
+  border-radius: var(--radius-md);
+}
+
+.detailSection h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 var(--spacing-md);
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.tariffSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tariffRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.tariffRow span:first-child {
+  color: var(--color-text-secondary);
+}
+
+.tariffRow span:last-child {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.tariffRow.discountRow span:last-child {
+  color: var(--color-danger);
+}
+
+.tariffRow.grandTotal {
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+  font-weight: 600;
+}
+
+.tariffRow.grandTotal span:first-child {
+  color: var(--color-text-primary);
+}
+
+.tariffRow.grandTotal span:last-child {
+  font-size: 1.125rem;
+  color: var(--color-primary);
+}
+
+.detailActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Check-In Tabs */
+.checkInContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.checkInHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.headerInfo h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.headerInfo p {
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.checkInTabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--color-background);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+.checkInTab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.checkInTab:hover {
+  background: white;
+  color: var(--color-text-primary);
+}
+
+.checkInTab.active {
+  background: var(--color-primary);
+  color: white;
+}
+
+.checkInTab.past {
+  background: var(--color-success);
+  color: white;
+}
+
+.tabIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.checkInContent {
+  min-height: 300px;
+}
+
+.tabContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.tabContent h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.tabDesc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.guestCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--spacing-md);
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.cardRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.cardRow .label {
+  color: var(--color-text-secondary);
+}
+
+.cardRow .value {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.staySummary {
+  padding: var(--spacing-md);
+  background: var(--color-primary-light);
+  border-radius: var(--radius-md);
+}
+
+.staySummary h4 {
+  margin: 0 0 var(--spacing-sm);
+  font-size: 13px;
+  color: var(--color-primary);
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  font-size: 13px;
+}
+
+.summaryGrid div span {
+  color: var(--color-text-secondary);
+  margin-right: 4px;
+}
+
+/* Discount Section */
+.tariffDisplay {
+  display: flex;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.discountButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.discountBtn {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.discountBtn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.discountBtn.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.customDiscount {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.customDiscount label {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.customDiscount input {
+  width: 80px;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.customDiscount input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.rateCalc {
+  padding: var(--spacing-md);
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.calcRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.calcRow span:first-child {
+  color: var(--color-text-secondary);
+}
+
+.calcRow span:last-child {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.calcRow.discountRow span:last-child {
+  color: var(--color-danger);
+}
+
+.calcRow.totalRow {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+  font-weight: 600;
+}
+
+.calcRow.totalRow span:first-child {
+  color: var(--color-text-primary);
+}
+
+.calcRow.totalRow span:last-child {
+  font-size: 1.125rem;
+  color: var(--color-primary);
+}
+
+/* Payment */
+.paymentSummary {
+  padding: var(--spacing-md);
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.summaryRow span:first-child {
+  color: var(--color-text-secondary);
+}
+
+.summaryRow .amount {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.summaryRow .paidAmount {
+  color: var(--color-success);
+}
+
+.summaryRow.discountRow span:last-child {
+  color: var(--color-danger);
+}
+
+.summaryRow.balanceRow {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.summaryRow.balanceRow span:first-child {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.summaryRow .balance {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-warning);
+}
+
+/* Confirm */
+.confirmCard {
+  padding: var(--spacing-lg);
+  background: var(--color-success-light);
+  border-radius: var(--radius-md);
+}
+
+.confirmCard h4 {
+  margin: 0 0 var(--spacing-md);
+  color: var(--color-success);
+}
+
+.confirmList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.confirmItem {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.confirmItem span:first-child {
+  color: var(--color-text-secondary);
+}
+
+.confirmItem span:last-child {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.discountText {
+  color: var(--color-success) !important;
+  font-weight: 600 !important;
+}
+
+.totalText {
+  font-weight: 600;
+  color: var(--color-primary) !important;
+}
+
+.checkText {
+  color: var(--color-success) !important;
+}
+
+.checkInActions {
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Success */
+.checkInSuccess {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.successIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--spacing-lg);
+  background: var(--color-success);
+  color: white;
+  border-radius: 50%;
+}
+
+.checkInSuccess h3 {
+  margin: 0 0 var(--spacing-sm);
+  font-size: 1.5rem;
+  color: var(--color-text-primary);
+}
+
+.checkInSuccess p {
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--spacing-lg);
+}
+
+/* Advance Payment Form */
+.advanceForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) 0;
+}
+
+.guestSummary {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--color-background);
+  border-radius: var(--radius-lg);
+}
+
+.guestSummary .avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--color-primary);
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+}
+
+.guestSummary h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.guestSummary p {
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.paymentSummary {
+  padding: var(--spacing-md);
+  background: var(--color-background);
+  border-radius: var(--radius-lg);
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-xs) 0;
+}
+
+.summaryRow .paidAmount {
+  color: var(--color-success);
+}
+
+.summaryRow .balanceAmount {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.advanceInput {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.quickAmounts {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.quickBtn {
+  flex: 1;
+  padding: var(--spacing-sm);
+  font-size: 13px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.quickBtn:hover {
+  border-color: var(--color-primary);
+}
+
+.quickBtn.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.inputLabel {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.paymentModeSelect {
+  margin-bottom: var(--spacing-sm);
+}
+
+.modeButtons {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.modeBtn {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 14px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.modeBtn:hover {
+  border-color: var(--color-primary);
+}
+
+.modeBtn.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.advanceActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

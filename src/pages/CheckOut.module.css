@@ -1,0 +1,613 @@
+.page {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 4px 0 0;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cardHeader h3 {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+.searchWrapper {
+  position: relative;
+  width: 250px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 8px 12px 8px 38px;
+  font-size: 13px;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.guestCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.guestName {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.roomInfo {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.pending {
+  color: var(--color-warning);
+  font-weight: 500;
+}
+
+.paid {
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+/* Invoice Container */
+.invoiceContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.invoiceContent {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: white;
+  font-size: 13px;
+}
+
+.invoiceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px;
+  background: linear-gradient(135deg, #1c4154 0%, #2a5568 100%);
+  color: white;
+}
+
+.hotelBrand {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.hotelLogo {
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.hotelName {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: white;
+}
+
+.hotelTagline {
+  font-size: 11px;
+  opacity: 0.8;
+  margin: 4px 0 0;
+}
+
+.hotelContact {
+  font-size: 10px;
+  opacity: 0.7;
+  margin: 6px 0 0;
+}
+
+.invoiceMeta {
+  text-align: right;
+}
+
+.invoiceTitle {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  color: white;
+  letter-spacing: 2px;
+}
+
+.invoiceNumber {
+  font-size: 12px;
+  margin: 6px 0 3px;
+  opacity: 0.9;
+}
+
+.invoiceDate {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.invoiceBody {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  background: var(--color-background);
+}
+
+.infoCard {
+  background: white;
+  padding: 14px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.infoCard h3 {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1c4154;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.infoRow .label {
+  color: var(--color-text-secondary);
+}
+
+.infoRow .value {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.chargesSection {
+  padding: 16px;
+  background: white;
+}
+
+.chargesTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.chargesTable th {
+  background: #1c4154;
+  color: white;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.chargesTable th:last-child {
+  text-align: right;
+}
+
+.chargesTable td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #eee;
+  font-size: 12px;
+}
+
+.chargesTable .desc {
+  color: var(--color-text-primary);
+}
+
+.chargesTable .amount {
+  text-align: right;
+  font-weight: 600;
+}
+
+.subDesc {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  padding-left: 14px;
+  margin-top: 3px;
+}
+
+.customBadge {
+  display: inline-block;
+  font-size: 9px;
+  padding: 2px 5px;
+  background: #fff3e0;
+  color: #e65100;
+  border-radius: 3px;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+.totalsSection {
+  padding: 14px 16px;
+  background: var(--color-background);
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 12px;
+}
+
+.totalRow span:first-child {
+  color: var(--color-text-secondary);
+}
+
+.totalRow span:last-child {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.totalRow.discountRow span:last-child {
+  color: #e53935;
+}
+
+.totalRow.paidRow span:last-child {
+  color: #2e7d32;
+}
+
+.totalRow.grandTotal {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 2px solid #1c4154;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.totalRow.grandTotal span:first-child {
+  color: var(--color-text-primary);
+}
+
+.totalRow.grandTotal span:last-child {
+  color: #1c4154;
+  font-size: 18px;
+}
+
+.paymentSection {
+  padding: 14px 16px;
+  background: #1c4154;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.paymentSection h4 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.selectedModes {
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.invoiceFooter {
+  padding: 14px;
+  text-align: center;
+  background: var(--color-background);
+  border-top: 1px solid var(--color-border);
+}
+
+.invoiceFooter p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.invoiceFooter p:first-child {
+  font-weight: 600;
+  color: #1c4154;
+}
+
+/* Selector Section */
+.selectorSection {
+  background: #f8f9fa;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.selectorSection h4 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 12px;
+}
+
+.selectorGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.selectorGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.selectorGroup label {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.modeBadges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.modeBadge {
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modeBadge:hover {
+  border-color: #1c4154;
+  color: #1c4154;
+}
+
+.modeBadge.active {
+  background: #1c4154;
+  border-color: #1c4154;
+  color: white;
+}
+
+.amountInput {
+  padding: 8px 12px;
+  font-size: 13px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  width: 150px;
+}
+
+.amountInput:focus {
+  outline: none;
+  border-color: #1c4154;
+}
+
+/* Interactive selectors (shown in modal before print) */
+.modeBadges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modeBadge {
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modeBadge:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.modeBadge.active {
+  background: white;
+  color: #1c4154;
+}
+
+.settlementRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.settlementRow span:first-child {
+  opacity: 0.9;
+}
+
+.paymentInput {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.paymentInput label {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.paymentInput input {
+  padding: 8px 12px;
+  font-size: 13px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  width: 130px;
+}
+
+.invoiceActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+}
+
+/* Success */
+.success {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.successIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--spacing-lg);
+  background: var(--color-success);
+  color: white;
+  border-radius: 50%;
+}
+
+.success h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  margin: 0 0 var(--spacing-sm);
+}
+
+.success p {
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--spacing-lg);
+}
+
+.successActions {
+  display: flex;
+  justify-content: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Print Styles */
+@media print {
+  .invoiceContainer {
+    padding: 0;
+    margin: 0;
+  }
+  
+  .invoiceContent {
+    border: none;
+    border-radius: 0;
+    font-size: 12px;
+  }
+  
+  .invoiceHeader {
+    background: #1c4154 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .hotelLogo {
+    background: rgba(255, 255, 255, 0.2) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .invoiceBody {
+    padding: 12px;
+  }
+  
+  .chargesTable th {
+    background: #1c4154 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .paymentSection {
+    background: #1c4154 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .selectedModes {
+    background: rgba(255, 255, 255, 0.2) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .invoiceFooter {
+    border-top: 1px solid #ddd;
+  }
+  
+  .selectorSection,
+  .invoiceActions,
+  .page .header,
+  .page > div:first-child,
+  button,
+  .cardHeader {
+    display: none !important;
+  }
+}

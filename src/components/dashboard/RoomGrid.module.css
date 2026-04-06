@@ -1,0 +1,262 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+}
+
+.roomCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  position: relative;
+  overflow: hidden;
+  animation: cardEnter 0.4s ease-out backwards;
+}
+
+.roomCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--card-gradient);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.roomCard:hover::before {
+  transform: scaleX(1);
+}
+
+.roomCard:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--card-accent);
+}
+
+.roomCard:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.roomHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.roomNumber {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  transition: all 0.3s ease;
+}
+
+.roomCard:hover .roomNumber {
+  transform: scale(1.1);
+  color: var(--card-accent);
+}
+
+.roomType {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  padding: 4px 8px;
+  background: var(--color-background);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.roomCard:hover .roomType {
+  background: var(--card-accent-light);
+}
+
+.guestInfo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-top: 4px;
+  padding: 6px 8px;
+  background: var(--color-background);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guestInfo span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.noGuest {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  padding: 6px 8px;
+  background: var(--color-background);
+  border-radius: var(--radius-sm);
+}
+
+.roomFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-border);
+}
+
+.floor, .capacity {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.roomCard:hover .floor,
+.roomCard:hover .capacity {
+  color: var(--card-accent);
+}
+
+/* Status Colors */
+.available {
+  --card-accent: var(--color-success);
+  --card-accent-light: rgba(34, 197, 94, 0.1);
+  --card-gradient: linear-gradient(90deg, var(--color-success), #10b981);
+}
+
+.available .roomNumber {
+  color: var(--color-success);
+}
+
+.available .roomType,
+.available .guestInfo,
+.available .noGuest {
+  background: rgba(34, 197, 94, 0.05);
+}
+
+.occupied {
+  --card-accent: var(--color-info);
+  --card-accent-light: rgba(59, 130, 246, 0.1);
+  --card-gradient: linear-gradient(90deg, var(--color-info), #60a5fa);
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, var(--color-surface) 100%);
+}
+
+.occupied .roomNumber {
+  color: var(--color-info);
+}
+
+.occupied .roomType,
+.occupied .guestInfo,
+.occupied .noGuest {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.arriving {
+  --card-accent: var(--color-warning);
+  --card-accent-light: rgba(245, 158, 11, 0.1);
+  --card-gradient: linear-gradient(90deg, var(--color-warning), #fbbf24);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, var(--color-surface) 100%);
+}
+
+.arriving .roomNumber {
+  color: var(--color-warning);
+}
+
+.arriving .roomType,
+.arriving .guestInfo,
+.arriving .noGuest {
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.arriving {
+  animation: cardEnter 0.4s ease-out backwards, pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+  50% {
+    box-shadow: 0 0 20px 2px rgba(245, 158, 11, 0.2);
+  }
+}
+
+.dirty {
+  --card-accent: #f59e0b;
+  --card-accent-light: rgba(245, 158, 11, 0.1);
+  --card-gradient: linear-gradient(90deg, #f59e0b, #d97706);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, var(--color-surface) 100%);
+}
+
+.dirty .roomNumber {
+  color: #d97706;
+}
+
+.dirty .roomType,
+.dirty .guestInfo,
+.dirty .noGuest {
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.maintenance {
+  --card-accent: var(--color-error);
+  --card-accent-light: rgba(239, 68, 68, 0.1);
+  --card-gradient: linear-gradient(90deg, var(--color-error), #ef4444);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, var(--color-surface) 100%);
+}
+
+.maintenance .roomNumber {
+  color: var(--color-error);
+}
+
+.maintenance .roomType,
+.maintenance .guestInfo,
+.maintenance .noGuest {
+  background: rgba(239, 68, 68, 0.08);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+  
+  .roomCard {
+    padding: var(--spacing-sm);
+  }
+  
+  .roomNumber {
+    font-size: 1.15rem;
+  }
+}

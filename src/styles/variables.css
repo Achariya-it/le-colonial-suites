@@ -1,0 +1,70 @@
+:root {
+  --color-primary: #1c4154;
+  --color-primary-dark: #143340;
+  --color-primary-light: #2a5568;
+  --color-secondary: #D4A574;
+  --color-secondary-dark: #C4956A;
+  --color-accent: #E85D4C;
+  --color-accent-dark: #D14A39;
+  
+  --color-background: #FAF8F5;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F5F3F0;
+  
+  --color-text-primary: #2D2D2D;
+  --color-text-secondary: #6B6B6B;
+  --color-text-muted: #9A9A9A;
+  --color-text-inverse: #FFFFFF;
+  
+  --color-success: #2D8B6F;
+  --color-success-light: #E8F5F1;
+  --color-warning: #E5A836;
+  --color-warning-light: #FEF7E6;
+  --color-error: #DC3545;
+  --color-error-light: #FDEAEC;
+  --color-info: #4A90D9;
+  --color-info-light: #EBF4FC;
+  
+  --color-border: #E8E4DF;
+  --color-border-dark: #D4CFC7;
+  
+  --color-available: #2D8B6F;
+  --color-available-bg: #E8F5F1;
+  --color-occupied: #4A90D9;
+  --color-occupied-bg: #EBF4FC;
+  --color-dirty: #E5A836;
+  --color-dirty-bg: #FEF7E6;
+  --color-maintenance: #DC3545;
+  --color-maintenance-bg: #FDEAEC;
+  --color-reserved: #8B5CF6;
+  --color-reserved-bg: #F3E8FF;
+  
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+  
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+  
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 72px;
+  --header-height: 64px;
+}

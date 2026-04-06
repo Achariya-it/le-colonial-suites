@@ -1,0 +1,336 @@
+.page {
+  animation: fadeIn 0.3s ease-out;
+  max-width: 1000px;
+}
+
+.header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 4px 0 0;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.section {
+  padding: var(--spacing-lg);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sectionHeader h3 {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0;
+  flex: 1;
+}
+
+.sectionHeader svg {
+  color: var(--color-primary);
+}
+
+.addBtn {
+  margin-left: auto;
+}
+
+/* Logo Section */
+.logoSection {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: var(--color-background);
+  border-radius: var(--radius-md);
+}
+
+.logoPreview {
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoPreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.logoPlaceholder {
+  color: var(--color-text-muted);
+}
+
+.logoActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.uploadBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.uploadBtn:hover {
+  background: var(--color-primary-dark);
+}
+
+.removeLogo {
+  background: transparent;
+  border: none;
+  color: var(--color-error);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.removeLogo:hover {
+  text-decoration: underline;
+}
+
+/* Form Grid */
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.fullWidth {
+  grid-column: span 2;
+}
+
+.sectionActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Room Table */
+.roomCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.roomNumber {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.roomName {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.roomType {
+  text-transform: capitalize;
+  color: var(--color-text-secondary);
+}
+
+.rateInput {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rateInput .currency {
+  color: var(--color-text-secondary);
+}
+
+.rateInput input {
+  width: 70px;
+  padding: 6px 8px;
+  font-size: 14px;
+  font-family: var(--font-mono);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-align: right;
+}
+
+.rateInput input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.perNight {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* User Table */
+.userCell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.userAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--color-primary);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 50%;
+}
+
+.roleBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--color-info-light);
+  color: var(--color-info);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 12px;
+  text-transform: capitalize;
+}
+
+.password {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.showPassword {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 2px;
+}
+
+.showPassword:hover {
+  color: var(--color-primary);
+}
+
+.userActions {
+  display: flex;
+  gap: 4px;
+}
+
+/* Room Form */
+.roomForm, .userForm {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tariff Table */
+.sectionDesc {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: -8px 0 16px;
+}
+
+.tariffTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--spacing-lg);
+}
+
+.tariffTable th,
+.tariffTable td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tariffTable th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  background: var(--color-background);
+}
+
+.tariffTable td {
+  font-size: 14px;
+}
+
+.rateInput {
+  width: 120px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: var(--font-mono);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+}
+
+.rateInput:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.discountBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--color-success-light);
+  color: var(--color-success);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
