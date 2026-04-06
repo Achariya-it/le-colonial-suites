@@ -240,7 +240,7 @@ function CheckoutInvoice({ reservation, guest, room, charges, onCheckout, onClos
               {settings.hotelName?.charAt(0) || 'H'}
             </div>
             <div>
-              <h1 className={styles.hotelName}>{settings.hotelName || 'Le Colonial Suites Hotel'}</h1>
+              <h1 className={styles.hotelName}>{settings.hotelName || 'Le Colonial'}</h1>
               <p className={styles.hotelTagline}>{settings.hotelTagline || 'Where comfort meets elegance'}</p>
               <p className={styles.hotelContact}>{settings.address}, {settings.city} | {settings.phone}</p>
             </div>

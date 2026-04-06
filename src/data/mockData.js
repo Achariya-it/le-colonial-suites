@@ -130,7 +130,7 @@ export const generateRevenueData = () => {
 };
 
 export const defaultSettings = {
-  hotelName: 'Le Colonial Suites',
+  hotelName: 'Le Colonial',
   hotelTagline: 'Where comfort meets elegance',
   address: '123 Main Street',
   city: 'Downtown, CA 94102',

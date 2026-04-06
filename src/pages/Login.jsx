@@ -54,7 +54,7 @@ export default function Login() {
                 <Building2 size={40} />
               </div>
             )}
-            <h1 className={styles.appName}>{settings.hotelName || 'Le Colonial Suites'}</h1>
+            <h1 className={styles.appName}>{settings.hotelName || 'Le Colonial'}</h1>
             <p className={styles.tagline}>Hotel Management System</p>
           </div>
 

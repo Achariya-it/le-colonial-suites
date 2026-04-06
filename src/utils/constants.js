@@ -1,5 +1,5 @@
 export const HOTEL_INFO = {
-  name: 'Le Colonial Suites Grand Hotel',
+  name: 'Le Colonial',
   tagline: 'Where comfort meets elegance',
   address: '123 Hospitality Boulevard',
   city: 'San Francisco, CA 94102',
