@@ -1,27 +1,11 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import { useSettings } from '../context/SettingsContext';
-import { Card, Button, Select, Table, Modal, Badge } from '../components/common';
+import { Card, Button, Input, Select, Table, Modal, Badge } from '../components/common';
 import { formatGuestName } from '../utils/formatters';
 import { formatDate } from '../utils/dateUtils';
-import { Search, Eye, Printer, Download, CreditCard, Building } from 'lucide-react';
+import { Search, Eye, Printer, Download, Building, CreditCard, Calendar, User, Phone, Mail, MapPin, Star, CheckCircle, Clock } from 'lucide-react';
 import styles from './Invoices.module.css';
-
-function getBookingSourceLabel(source) {
-  const labels = {
-    direct: 'Direct Booking',
-    'booking.com': 'Booking.com',
-    makemytrip: 'MakeMyTrip',
-    goibibo: 'Goibibo',
-    expedia: 'Expedia',
-    'hotels.com': 'Hotels.com',
-    agoda: 'Agoda',
-    airbnb: 'Airbnb',
-    phone: 'Phone Booking',
-    walkin: 'Walk-in'
-  };
-  return labels[source] || source || 'Direct';
-}
 
 export default function Invoices() {
   const { reservations, guests, rooms, minibarCharges, extraCharges } = useApp();
@@ -118,31 +102,11 @@ export default function Invoices() {
       )
     },
     {
-      key: 'paid',
-      title: 'Paid',
-      align: 'right',
-      render: (_, row) => (
-        <span className={styles.paidAmount}>{formatCurrency(row.paidAmount)}</span>
-      )
-    },
-    {
-      key: 'balance',
-      title: 'Balance',
-      align: 'right',
-      render: (_, row) => (
-        <span className={row.balance > 0 ? styles.balanceDue : styles.paidLabel}>
-          {formatCurrency(row.balance)}
-        </span>
-      )
-    },
-    {
       key: 'status',
       title: 'Status',
       render: (_, row) => (
-        <Badge 
-          variant={row.status === 'paid' ? 'success' : row.status === 'partial' ? 'info' : 'warning'}
-        >
-          {row.status}
+        <Badge variant={row.status === 'paid' ? 'success' : row.status === 'partial' ? 'info' : 'warning'}>
+          {row.status.toUpperCase()}
         </Badge>
       )
     },
@@ -150,13 +114,9 @@ export default function Invoices() {
       key: 'actions',
       title: '',
       align: 'right',
+      width: '80px',
       render: (_, row) => (
-        <Button 
-          size="small" 
-          variant="ghost" 
-          icon={Eye}
-          onClick={() => { setSelectedInvoice(row); setShowPreview(true); }}
-        >
+        <Button size="small" variant="ghost" icon={Eye} onClick={() => { setSelectedInvoice(row); setShowPreview(true); }}>
           View
         </Button>
       )
@@ -187,9 +147,9 @@ export default function Invoices() {
           <Select
             options={[
               { value: 'all', label: 'All Status' },
-              { value: 'pending', label: 'Pending' },
+              { value: 'paid', label: 'Paid' },
               { value: 'partial', label: 'Partial' },
-              { value: 'paid', label: 'Paid' }
+              { value: 'pending', label: 'Pending' }
             ]}
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
@@ -217,6 +177,22 @@ export default function Invoices() {
   );
 }
 
+function getBookingSourceLabel(source) {
+  const labels = {
+    direct: 'Direct Booking',
+    'booking.com': 'Booking.com',
+    makemytrip: 'MakeMyTrip',
+    goibibo: 'Goibibo',
+    expedia: 'Expedia',
+    'hotels.com': 'Hotels.com',
+    agoda: 'Agoda',
+    airbnb: 'Airbnb',
+    phone: 'Phone Booking',
+    walkin: 'Walk-in'
+  };
+  return labels[source] || source || 'Direct';
+}
+
 function InvoicePreview({ invoice, formatCurrency }) {
   const printRef = useRef(null);
   const { settings } = useSettings();
@@ -227,30 +203,22 @@ function InvoicePreview({ invoice, formatCurrency }) {
     
     const printStyles = `
       <style>
-        body { font-family: 'Source Sans 3', Arial, sans-serif; padding: 40px; }
-        .invoice-print { max-width: 800px; margin: 0 auto; }
-        .invoice-header { display: flex; justify-content: space-between; border-bottom: 2px solid #1B4D3E; padding-bottom: 20px; margin-bottom: 20px; }
-        .hotel-info h2 { color: #1B4D3E; margin: 0 0 5px; }
-        .hotel-info p { margin: 2px 0; color: #666; font-size: 14px; }
-        .invoice-info { text-align: right; }
-        .invoice-info h3 { color: #1B4D3E; margin: 0; font-size: 24px; }
-        .invoice-info p { margin: 4px 0; }
-        .bill-to { background: #f5f5f5; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
-        .bill-to h4 { margin: 0 0 10px; color: #666; font-size: 12px; text-transform: uppercase; }
-        .bill-to p { margin: 2px 0; }
-        .guest-name { font-weight: 600; font-size: 16px; margin: 0; }
-        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-        th, td { padding: 10px 15px; text-align: left; border-bottom: 1px solid #eee; }
-        th { font-size: 12px; text-transform: uppercase; color: #666; background: #fafafa; }
-        tfoot td { font-weight: 600; }
-        .total-row { font-size: 18px; border-top: 2px solid #1B4D3E; }
-        .paid-row { color: #2D8B6F; }
-        .balance-row { font-size: 18px; border-top: 2px solid #1B4D3E; color: #1B4D3E; }
+        body { font-family: 'Source Sans 3', Arial, sans-serif; padding: 30px; }
+        .invoice-container { max-width: 800px; margin: 0 auto; }
+        .invoice-header { display: flex; justify-content: space-between; padding-bottom: 20px; border-bottom: 3px solid #1c4154; }
+        .invoice-right { text-align: right; }
+        .invoice-right h2 { color: #1c4154; margin: 0; }
+        .bill-section { background: #f8fafc; padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .invoice-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .invoice-table th { background: #1c4154; color: white; padding: 12px; text-align: left; }
+        .invoice-table td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        .invoice-table tfoot td { font-weight: bold; }
+        .total-row { font-size: 18px; color: #1c4154; }
         @media print { body { padding: 0; } }
       </style>
     `;
     
-    document.body.innerHTML = printStyles + '<div class="invoice-print">' + printContent + '</div>';
+    document.body.innerHTML = printStyles + '<div class="invoice-container">' + printContent + '</div>';
     window.print();
     document.body.innerHTML = originalContent;
     window.location.reload();
@@ -260,100 +228,141 @@ function InvoicePreview({ invoice, formatCurrency }) {
     handlePrint();
   };
 
+  const getCategoryIcon = (category) => {
+    switch (category) {
+      case 'room': return '🛏️';
+      case 'minibar': return '🍺';
+      case 'extra': return '✨';
+      default: return '📋';
+    }
+  };
+
   return (
     <div className={styles.preview}>
-      <div className={styles.invoicePrint} ref={printRef}>
+      <div className={styles.invoiceContainer} ref={printRef}>
         <div className={styles.invoiceHeader}>
-          <div className={styles.hotelLogo}>
-            {settings.logo ? (
-              <img src={settings.logo} alt="Hotel Logo" className={styles.logoImage} />
-            ) : (
-              <div className={styles.logoPlaceholder}>
-                <span className={styles.logoText}>{settings.hotelName?.charAt(0) || 'S'}</span>
+          <div className={styles.hotelBrand}>
+            <div className={styles.logoSection}>
+              {settings.logo ? (
+                <img src={settings.logo} alt="Hotel Logo" className={styles.logoImage} />
+              ) : (
+                <div className={styles.logoCircle}>
+                  <span>{settings.hotelName?.charAt(0) || 'L'}</span>
+                </div>
+              )}
+              <div className={styles.hotelDetails}>
+                <h2>{settings.hotelName}</h2>
+                <p><MapPin size={12} /> {settings.address}, {settings.city}</p>
+                <p><Phone size={12} /> {settings.phone}</p>
               </div>
-            )}
-            <div className={styles.hotelInfo}>
-              <h2>{settings.hotelName}</h2>
-              <p>{settings.address}</p>
-              <p>{settings.city} • {settings.phone}</p>
-              {settings.email && <p>{settings.email}</p>}
             </div>
           </div>
-          <div className={styles.invoiceRight}>
-            <h3>INVOICE</h3>
-            <p className={styles.invoiceNumber}><strong>{invoice.invoiceNumber}</strong></p>
-            <p className={styles.invoiceDate}>Date: {formatDate(invoice.date)}</p>
-            <Badge 
-              variant={invoice.status === 'paid' ? 'success' : invoice.status === 'partial' ? 'info' : 'warning'}
-            >
-              {invoice.status.toUpperCase()}
-            </Badge>
+          <div className={styles.invoiceMeta}>
+            <div className={styles.invoiceBadge}>
+              <Star size={16} />
+              <span>INVOICE</span>
+            </div>
+            <h3 className={styles.invoiceNumber}>#{invoice.invoiceNumber}</h3>
+            <p className={styles.invoiceDate}><Calendar size={14} /> {formatDate(invoice.date)}</p>
+            <div className={styles.statusBadge}>
+              {invoice.status === 'paid' ? (
+                <span className={styles.paidBadge}><CheckCircle size={14} /> PAID</span>
+              ) : invoice.status === 'partial' ? (
+                <span className={styles.partialBadge}><Clock size={14} /> PARTIAL</span>
+              ) : (
+                <span className={styles.pendingBadge}><Clock size={14} /> PENDING</span>
+              )}
+            </div>
           </div>
         </div>
 
-        <div className={styles.billTo}>
-          <h4>Bill To:</h4>
-          <p className={styles.guestName}>
-            {invoice.guest ? formatGuestName(invoice.guest) : 'Unknown Guest'}
-          </p>
-          <p>{invoice.guest?.address}</p>
-          <p>{invoice.guest?.email}</p>
+        <div className={styles.guestSection}>
+          <div className={styles.guestCard}>
+            <div className={styles.guestIcon}><User size={24} /></div>
+            <div className={styles.guestInfo}>
+              <h4>Billed To</h4>
+              <p className={styles.guestName}>
+                {invoice.guest ? formatGuestName(invoice.guest) : 'Unknown Guest'}
+              </p>
+              <p className={styles.guestContact}>
+                <Mail size={12} /> {invoice.guest?.email || 'N/A'}
+              </p>
+              <p className={styles.guestContact}>
+                <Phone size={12} /> {invoice.guest?.phone || 'N/A'}
+              </p>
+            </div>
+            <div className={styles.roomInfo}>
+              <span className={styles.roomLabel}>Room</span>
+              <span className={styles.roomNumber}>{invoice.room?.number || 'N/A'}</span>
+            </div>
+          </div>
         </div>
 
-        <table className={styles.itemsTable}>
-          <thead>
-            <tr>
-              <th>Description</th>
-              <th align="right">Amount</th>
-            </tr>
-          </thead>
-          <tbody>
-            {invoice.items.map((item, i) => (
-              <tr key={i}>
-                <td>{item.description}</td>
-                <td align="right">{formatCurrency(item.amount)}</td>
+        <div className={styles.itemsSection}>
+          <table className={styles.itemsTable}>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Description</th>
+                <th align="right">Amount</th>
               </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr>
-              <td>Subtotal</td>
-              <td align="right">{formatCurrency(invoice.subtotal)}</td>
-            </tr>
-            <tr>
-              <td>Tax ({settings.taxRate}%)</td>
-              <td align="right">{formatCurrency(invoice.tax)}</td>
-            </tr>
-            <tr className={styles.totalRow}>
-              <td>Total</td>
-              <td align="right">{formatCurrency(invoice.total)}</td>
-            </tr>
-            <tr>
-              <td>Payments</td>
-              <td align="right" className={styles.paidRow}>-{formatCurrency(invoice.paidAmount)}</td>
-            </tr>
-            <tr className={styles.balanceRow}>
-              <td>Balance Due</td>
-              <td align="right">{formatCurrency(invoice.balance)}</td>
-            </tr>
-          </tfoot>
-        </table>
+            </thead>
+            <tbody>
+              {invoice.items.map((item, i) => (
+                <tr key={i}>
+                  <td className={styles.itemIcon}>{getCategoryIcon(item.category)}</td>
+                  <td>{item.description}</td>
+                  <td align="right" className={styles.itemAmount}>{formatCurrency(item.amount)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
-        <div className={styles.bookingInfo}>
-          <div className={styles.infoBox}>
-            <Building size={16} />
+        <div className={styles.totalsSection}>
+          <div className={styles.totalsCard}>
+            <div className={styles.totalsRow}>
+              <span>Subtotal</span>
+              <span>{formatCurrency(invoice.subtotal)}</span>
+            </div>
+            <div className={styles.totalsRow}>
+              <span>Tax ({settings.taxRate}%)</span>
+              <span>{formatCurrency(invoice.tax)}</span>
+            </div>
+            <div className={`${styles.totalsRow} ${styles.grandTotal}`}>
+              <span>Grand Total</span>
+              <span>{formatCurrency(invoice.total)}</span>
+            </div>
+            {invoice.paidAmount > 0 && (
+              <div className={`${styles.totalsRow} ${styles.paidRow}`}>
+                <span>Payments Received</span>
+                <span>-{formatCurrency(invoice.paidAmount)}</span>
+              </div>
+            )}
+            {invoice.balance > 0 && (
+              <div className={`${styles.totalsRow} ${styles.balanceRow}`}>
+                <span>Balance Due</span>
+                <span>{formatCurrency(invoice.balance)}</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className={styles.paymentInfo}>
+          <div className={styles.infoCard}>
+            <CreditCard size={20} />
             <div>
               <span className={styles.infoLabel}>Booking Source</span>
               <span className={styles.infoValue}>{getBookingSourceLabel(invoice.bookingSource)}</span>
             </div>
           </div>
-          {invoice.reservation.checkOut && (
-            <div className={styles.infoBox}>
-              <CreditCard size={16} />
+          {invoice.reservation?.checkOut && (
+            <div className={styles.infoCard}>
+              <Calendar size={20} />
               <div>
                 <span className={styles.infoLabel}>Payment Mode</span>
                 <span className={styles.infoValue}>
-                  {invoice.settlementMode === 'full' ? 'Full Settlement' : 'Partial Payment'} via {invoice.paymentMode?.toUpperCase() || 'CASH'}
+                  {invoice.settlementMode === 'full' ? 'Full Settlement' : 'Partial'} via {invoice.paymentMode?.toUpperCase() || 'CASH'}
                 </span>
               </div>
             </div>
@@ -361,8 +370,18 @@ function InvoicePreview({ invoice, formatCurrency }) {
         </div>
 
         <div className={styles.footer}>
-          <p>Thank you for staying with us!</p>
-          <p>{settings.website}</p>
+          <div className={styles.thankYou}>
+            <Star size={24} />
+            <h3>Thank You for Staying With Us!</h3>
+            <p>We hope to see you again soon.</p>
+          </div>
+          <div className={styles.footerContact}>
+            <span>{settings.website}</span>
+            <span>•</span>
+            <span>{settings.email}</span>
+            <span>•</span>
+            <span>{settings.phone}</span>
+          </div>
         </div>
       </div>
 
