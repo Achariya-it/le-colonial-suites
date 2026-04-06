@@ -19,7 +19,16 @@ import Login from './pages/Login';
 import './styles/global.css';
 
 function PrivateRoute({ children }) {
-  const { currentUser } = useSettings();
+  const { currentUser, authLoading } = useSettings();
+  
+  if (authLoading) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
+        Loading...
+      </div>
+    );
+  }
+  
   return currentUser ? children : <Navigate to="/login" replace />;
 }
 

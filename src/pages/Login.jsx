@@ -22,15 +22,18 @@ export default function Login() {
     setError('');
     setLoading(true);
 
-    setTimeout(() => {
-      const success = login(email, password);
+    try {
+      const success = await login(email, password);
       setLoading(false);
       if (success) {
         navigate('/');
       } else {
         setError('Invalid email or password');
       }
-    }, 500);
+    } catch (err) {
+      setLoading(false);
+      setError('Login failed. Please try again.');
+    }
   };
 
   return (
