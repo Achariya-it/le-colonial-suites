@@ -1,18 +1,39 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { defaultSettings, defaultUsers, defaultRooms } from '../data/mockData';
+import { loginUser as firebaseLogin, logoutUser as firebaseLogout, onAuthChange, isFirebaseConfigured } from '../utils/firebaseService';
 
 const SettingsContext = createContext(null);
 
 export function SettingsProvider({ children }) {
-  const [savedSettings, setSavedSettings] = useLocalStorage('stayease-settings', defaultSettings);
-  const [savedUsers, setSavedUsers] = useLocalStorage('stayease-users', defaultUsers);
-  const [savedRooms, setSavedRooms] = useLocalStorage('stayease-rooms', defaultRooms);
+  const [savedSettings, setSavedSettings] = useLocalStorage('lecolonialsuites-settings', defaultSettings);
+  const [savedUsers, setSavedUsers] = useLocalStorage('lecolonialsuites-users', defaultUsers);
+  const [savedRooms, setSavedRooms] = useLocalStorage('lecolonialsuites-rooms', defaultRooms);
   const [currentUser, setCurrentUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [useFirebase, setUseFirebase] = useState(false);
 
   const settings = savedSettings;
   const users = savedUsers;
   const rooms = savedRooms;
+
+  useEffect(() => {
+    if (isFirebaseConfigured()) {
+      const unsubscribe = onAuthChange((user) => {
+        if (user) {
+          const storedUsers = JSON.parse(localStorage.getItem('lecolonialsuites-users') || '[]');
+          const matchingUser = storedUsers.find(u => u.email === user.email);
+          setCurrentUser(matchingUser || { id: user.uid, email: user.email, name: user.displayName || user.email.split('@')[0] });
+        } else {
+          setCurrentUser(null);
+        }
+        setAuthLoading(false);
+      });
+      return () => unsubscribe();
+    } else {
+      setAuthLoading(false);
+    }
+  }, []);
 
   const updateSettings = (newSettings) => {
     setSavedSettings({ ...settings, ...newSettings });
@@ -47,16 +68,32 @@ export function SettingsProvider({ children }) {
     setSavedUsers(users.filter(u => u.id !== userId));
   };
 
-  const login = (email, password) => {
-    const user = users.find(u => u.email === email && u.password === password);
-    if (user) {
-      setCurrentUser(user);
+  const login = async (email, password) => {
+    if (isFirebaseConfigured()) {
+      setUseFirebase(true);
+      const result = await firebaseLogin(email, password);
+      if (result.error) {
+        return false;
+      }
+      const matchingUser = users.find(u => u.email === email);
+      if (matchingUser) {
+        setCurrentUser(matchingUser);
+      }
       return true;
+    } else {
+      const user = users.find(u => u.email === email && u.password === password);
+      if (user) {
+        setCurrentUser(user);
+        return true;
+      }
+      return false;
     }
-    return false;
   };
 
-  const logout = () => {
+  const logout = async () => {
+    if (useFirebase) {
+      await firebaseLogout();
+    }
     setCurrentUser(null);
   };
 
@@ -77,8 +114,9 @@ export function SettingsProvider({ children }) {
     currentUser,
     login,
     logout,
-    formatCurrency
-  }), [settings, users, rooms, currentUser]);
+    formatCurrency,
+    authLoading
+  }), [settings, users, rooms, currentUser, authLoading, useFirebase]);
 
   return (
     <SettingsContext.Provider value={value}>
