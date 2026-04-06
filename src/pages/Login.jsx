@@ -51,7 +51,7 @@ export default function Login() {
                 <Building2 size={40} />
               </div>
             )}
-            <h1 className={styles.appName}>{settings.hotelName || 'StayEase'}</h1>
+            <h1 className={styles.appName}>{settings.hotelName || 'Le Colonial Suites'}</h1>
             <p className={styles.tagline}>Hotel Management System</p>
           </div>
 
@@ -103,8 +103,8 @@ export default function Login() {
           <div className={styles.demoCredentials}>
             <p className={styles.demoTitle}>Demo Credentials:</p>
             <div className={styles.credentials}>
-              <span><strong>Admin:</strong> admin@stayease.com / admin123</span>
-              <span><strong>Reception:</strong> reception@stayease.com / reception123</span>
+              <span><strong>Admin:</strong> admin@lecolonialsuites.com / admin123</span>
+              <span><strong>Reception:</strong> reception@lecolonialsuites.com / reception123</span>
             </div>
           </div>
         </div>

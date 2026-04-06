@@ -130,13 +130,13 @@ export const generateRevenueData = () => {
 };
 
 export const defaultSettings = {
-  hotelName: 'StayEase Hotel',
+  hotelName: 'Le Colonial Suites',
   hotelTagline: 'Where comfort meets elegance',
   address: '123 Main Street',
   city: 'Downtown, CA 94102',
   phone: '+1 (555) 123-4567',
-  email: 'info@stayease.com',
-  website: 'www.stayease.com',
+  email: 'info@lecolonialsuites.com',
+  website: 'www.lecolonialsuites.com',
   currency: 'INR',
   currencySymbol: '₹',
   taxRate: 18,
@@ -150,6 +150,6 @@ export const defaultSettings = {
 };
 
 export const defaultUsers = [
-  { id: 'user-1', name: 'Admin User', email: 'admin@stayease.com', role: 'admin', password: 'admin123' },
-  { id: 'user-2', name: 'Receptionist', email: 'reception@stayease.com', role: 'receptionist', password: 'reception123' }
+  { id: 'user-1', name: 'Admin User', email: 'admin@lecolonialsuites.com', role: 'admin', password: 'admin123' },
+  { id: 'user-2', name: 'Receptionist', email: 'reception@lecolonialsuites.com', role: 'receptionist', password: 'reception123' }
 ];

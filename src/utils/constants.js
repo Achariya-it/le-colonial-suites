@@ -1,11 +1,11 @@
 export const HOTEL_INFO = {
-  name: 'StayEase Grand Hotel',
+  name: 'Le Colonial Suites Grand Hotel',
   tagline: 'Where comfort meets elegance',
   address: '123 Hospitality Boulevard',
   city: 'San Francisco, CA 94102',
   phone: '+1 (555) 123-4567',
-  email: 'info@stayease.com',
-  website: 'www.stayease.com'
+  email: 'info@lecolonialsuites.com',
+  website: 'www.lecolonialsuites.com'
 };
 
 export const TAX_RATE = 0.12;

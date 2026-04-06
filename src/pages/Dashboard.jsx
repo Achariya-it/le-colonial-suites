@@ -147,7 +147,7 @@ export default function Dashboard() {
       <div className={styles.header}>
         <div>
           <h2 className={styles.greeting}>Good morning</h2>
-          <p className={styles.subGreeting}>Here's what's happening at StayEase today.</p>
+          <p className={styles.subGreeting}>Here's what's happening at Le Colonial Suites today.</p>
         </div>
         <div className={styles.headerActions}>
           <Button 
